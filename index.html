@@ -2961,7 +2961,7 @@ const Audio = {
   unlockTTS() { if (this._tu || !this.ttsOK()) return; this._tu = true; try { speechSynthesis.getVoices(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { } },
   // يقول الجملة بصوت الشخصية ويرجع مدتها التقريبية
   say(who, text) {
-    const S = Save.settings; if (S.voice === 'clips' || !this.ttsOK()) return this.voice(who, randi(0, 3));
+    const S = Save.settings; if ((S.voice === 'clips' && who !== 'lewis') || !this.ttsOK()) return this.voice(who, randi(0, 3));
     if (S.voice === 'off') return 0;
     try {
       speechSynthesis.cancel(); const lang = isEN() ? 'en' : 'ar'; const clean = String(text).replace(/<[^>]+>/g, '').replace(/\.\.\./g, '،');
